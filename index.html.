@@ -1,0 +1,2327 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Wardrobe — Dress Like Your Mood</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, DM Sans, Pinyon Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wardrobe: {
+              pink: '#E8A9BA',
+              lightPink: '#F8E8E9',
+              darkGreen: '#214D3B',
+              cream: '#FFF9F4',
+              white: '#FFFFFF',
+              text: '#242321',
+              muted: '#6E6864'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            script: ['"Pinyon Script"', 'cursive']
+          },
+          boxShadow: {
+            editorial: '0 10px 30px -10px rgba(33, 77, 59, 0.08)',
+            card: '0 4px 20px rgba(232, 169, 186, 0.18)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Vintage Editorial Custom Styles */
+    body {
+      background-color: #FFF9F4;
+      color: #242321;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Classic Pink & White Awning Stripes */
+    .pinstripe-pink {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #F8E8E9,
+        #F8E8E9 14px,
+        #FFFFFF 14px,
+        #FFFFFF 28px
+      );
+    }
+
+    .pinstripe-bold {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #E8A9BA 0px,
+        #E8A9BA 18px,
+        #FFF9F4 18px,
+        #FFF9F4 36px
+      );
+    }
+
+    /* Delicate Editorial Frame */
+    .editorial-frame {
+      border: 1px solid #E8A9BA;
+      position: relative;
+    }
+
+    .editorial-frame::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(33, 77, 59, 0.18);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Smooth Fade Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF9F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E8A9BA;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #214D3B;
+    }
+
+    /* Line Clamp Utilities */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-wardrobe-pink selection:text-wardrobe-darkGreen">
+
+  <!-- Top Editorial Ribbon Banner -->
+  <div class="pinstripe-pink border-b border-wardrobe-pink/40 py-1.5 px-4 text-center text-xs tracking-widest uppercase text-wardrobe-darkGreen font-medium">
+    <span class="bg-wardrobe-cream/90 px-3 py-0.5 rounded-full border border-wardrobe-pink/50 inline-flex items-center gap-2">
+      <span>🎀</span> Curadoria Pessoal & Closet Digital • Dress Like Your Mood <span>🎀</span>
+    </span>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="sticky top-0 z-40 bg-wardrobe-cream/95 backdrop-blur-md border-b border-wardrobe-pink/50 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo with Delicate Bow SVG -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 group text-left focus:outline-none">
+          <div class="w-10 h-10 rounded-full bg-wardrobe-lightPink border border-wardrobe-pink flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Coquette Ribbon Bow SVG -->
+            <svg class="w-6 h-6 text-wardrobe-darkGreen" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 30C24 20 10 18 10 28C10 36 22 36 32 30Z" fill="#E8A9BA" fill-opacity="0.45"/>
+              <path d="M32 30C40 20 54 18 54 28C54 36 42 36 32 30Z" fill="#E8A9BA" fill-opacity="0.45"/>
+              <path d="M29 33L18 52M35 33L46 52"/>
+              <circle cx="32" cy="30" r="3.5" fill="#214D3B"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-wardrobe-darkGreen block leading-none">
+              My Wardrobe
+            </span>
+            <span class="font-script text-lg text-wardrobe-pink block -mt-1">
+              digital atelier
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-2 rounded-full text-sm font-medium transition-colors text-wardrobe-text hover:text-wardrobe-darkGreen hover:bg-wardrobe-lightPink/60">Home</button>
+          <button onclick="navigateTo('esteticas')" data-nav="esteticas" class="nav-link px-3 py-2 rounded-full text-sm font-medium transition-colors text-wardrobe-text hover:text-wardrobe-darkGreen hover:bg-wardrobe-lightPink/60">Estéticas</button>
+          <button onclick="navigateTo('armario')" data-nav="armario" class="nav-link px-3 py-2 rounded-full text-sm font-medium transition-colors text-wardrobe-text hover:text-wardrobe-darkGreen hover:bg-wardrobe-lightPink/60 flex items-center gap-1.5">
+            Meu Armário
+            <span id="nav-closet-count" class="text-[11px] bg-wardrobe-lightPink text-wardrobe-darkGreen px-2 py-0.5 rounded-full font-semibold border border-wardrobe-pink/60">0</span>
+          </button>
+          <button onclick="navigateTo('blog')" data-nav="blog" class="nav-link px-3 py-2 rounded-full text-sm font-medium transition-colors text-wardrobe-text hover:text-wardrobe-darkGreen hover:bg-wardrobe-lightPink/60">Blog</button>
+          <button onclick="navigateTo('lookbook')" data-nav="lookbook" class="nav-link px-3 py-2 rounded-full text-sm font-medium transition-colors text-wardrobe-text hover:text-wardrobe-darkGreen hover:bg-wardrobe-lightPink/60">Lookbook</button>
+          <button onclick="navigateTo('wishlist')" data-nav="wishlist" class="nav-link px-3 py-2 rounded-full text-sm font-medium transition-colors text-wardrobe-text hover:text-wardrobe-darkGreen hover:bg-wardrobe-lightPink/60">Wishlist</button>
+        </nav>
+
+        <!-- Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="navigateTo('create')" class="bg-wardrobe-darkGreen hover:bg-[#193b2d] text-wardrobe-white px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium tracking-wide shadow-sm hover:shadow transition-all flex items-center gap-2 border border-wardrobe-darkGreen">
+            <i data-lucide="sparkles" class="w-4 h-4 text-wardrobe-pink"></i>
+            <span>Create a Look</span>
+          </button>
+
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-full bg-wardrobe-lightPink/70 text-wardrobe-darkGreen border border-wardrobe-pink/60 hover:bg-wardrobe-pink/40 transition-colors">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-wardrobe-cream border-b border-wardrobe-pink/60 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+      <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-wardrobe-text hover:bg-wardrobe-lightPink">Home</button>
+      <button onclick="navigateTo('esteticas'); toggleMobileMenu()" data-nav="esteticas" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-wardrobe-text hover:bg-wardrobe-lightPink">Estéticas</button>
+      <button onclick="navigateTo('armario'); toggleMobileMenu()" data-nav="armario" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-wardrobe-text hover:bg-wardrobe-lightPink flex justify-between items-center">
+        <span>Meu Armário</span>
+        <span id="mobile-closet-count" class="text-xs bg-wardrobe-lightPink text-wardrobe-darkGreen px-2.5 py-0.5 rounded-full font-semibold border border-wardrobe-pink">0</span>
+      </button>
+      <button onclick="navigateTo('blog'); toggleMobileMenu()" data-nav="blog" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-wardrobe-text hover:bg-wardrobe-lightPink">Blog — For The Girls</button>
+      <button onclick="navigateTo('lookbook'); toggleMobileMenu()" data-nav="lookbook" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-wardrobe-text hover:bg-wardrobe-lightPink">Founder's Lookbook</button>
+      <button onclick="navigateTo('wishlist'); toggleMobileMenu()" data-nav="wishlist" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-wardrobe-text hover:bg-wardrobe-lightPink">Wishlist</button>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- MAIN CONTENT VIEWS -->
+  <main class="flex-1">
+
+    <!-- ==================== VIEW 1: HOME & ABOUT ==================== -->
+    <section id="view-home" class="view-section animate-fade-in">
+      
+      <!-- Editorial Hero -->
+      <div class="relative overflow-hidden border-b border-wardrobe-pink/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            <!-- Left Editorial Copy -->
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-wardrobe-lightPink border border-wardrobe-pink text-wardrobe-darkGreen text-xs uppercase tracking-[0.2em] font-medium">
+                <span>Edição N° 01</span>
+                <span>•</span>
+                <span>Seu Closet Digital</span>
+              </div>
+
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[66px] text-wardrobe-darkGreen font-normal leading-[1.08] tracking-tight">
+                Dress like <br class="hidden sm:inline" />
+                <span class="italic font-normal text-wardrobe-text">your</span> 
+                <span class="font-script text-6xl sm:text-7xl lg:text-8xl text-wardrobe-pink font-normal block sm:inline -ml-1">mood.</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-wardrobe-muted max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                Transforme o seu guarda-roupa real em um atelier editorial. Fotografe suas peças, explore nove estéticas icônicas e descubra combinações inéditas com as roupas que você já ama.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                <button onclick="navigateTo('create')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-wardrobe-darkGreen text-wardrobe-white font-medium text-sm tracking-wide hover:bg-[#193b2d] transition-all shadow-editorial flex items-center justify-center gap-2">
+                  <i data-lucide="wand-2" class="w-4 h-4 text-wardrobe-pink"></i>
+                  <span>Montar Meu Look Agora</span>
+                </button>
+                <button onclick="navigateTo('armario')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-wardrobe-white text-wardrobe-darkGreen border border-wardrobe-pink hover:bg-wardrobe-lightPink/60 font-medium text-sm tracking-wide transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="camera" class="w-4 h-4 text-wardrobe-darkGreen"></i>
+                  <span>Abrir Meu Armário</span>
+                </button>
+              </div>
+
+              <!-- Mini Editorial Stats -->
+              <div class="pt-4 grid grid-cols-3 gap-4 border-t border-wardrobe-pink/40 max-w-md mx-auto lg:mx-0">
+                <div>
+                  <span class="font-serif text-2xl text-wardrobe-darkGreen font-semibold block">09</span>
+                  <span class="text-xs text-wardrobe-muted uppercase tracking-wider">Estéticas</span>
+                </div>
+                <div>
+                  <span class="font-serif text-2xl text-wardrobe-darkGreen font-semibold block">100%</span>
+                  <span class="text-xs text-wardrobe-muted uppercase tracking-wider">Suas Peças</span>
+                </div>
+                <div>
+                  <span class="font-serif text-2xl text-wardrobe-darkGreen font-semibold block">∞</span>
+                  <span class="text-xs text-wardrobe-muted uppercase tracking-wider">Combinações</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Editorial Collage / Framed Hero Photo -->
+            <div class="lg:col-span-6 relative">
+              <!-- Decorative Striped Backdrop Card -->
+              <div class="pinstripe-bold rounded-[28px] p-4 sm:p-6 shadow-editorial border border-wardrobe-pink">
+                <div class="relative rounded-2xl overflow-hidden bg-wardrobe-white aspect-[4/5] max-h-[540px] w-full editorial-frame">
+                  <img 
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85" 
+                    alt="Editorial de moda feminina vintage sofisticada"
+                    onerror="this.src='https://placehold.co/800x1000/F8E8E9/214D3B?text=My+Wardrobe+Editorial'"
+                    class="w-full h-full object-cover object-center"
+                  />
+                  <!-- Floating Editorial Caption Tag -->
+                  <div class="absolute bottom-4 left-4 right-4 bg-wardrobe-cream/95 backdrop-blur-md p-4 rounded-xl border border-wardrobe-pink/70 flex items-center justify-between shadow-sm">
+                    <div>
+                      <p class="font-script text-2xl text-wardrobe-darkGreen leading-none">Capsule Collection</p>
+                      <p class="text-xs text-wardrobe-muted mt-1">Organize • Inspire-se • Vista sua essência</p>
+                    </div>
+                    <button onclick="navigateTo('esteticas')" class="px-3.5 py-2 rounded-full bg-wardrobe-lightPink text-wardrobe-darkGreen text-xs font-semibold hover:bg-wardrobe-pink/50 transition-colors">
+                      Explorar →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT SECTION: O Conceito My Wardrobe -->
+      <div class="py-16 md:py-20 bg-wardrobe-white border-b border-wardrobe-pink/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+            <span class="font-script text-3xl text-wardrobe-pink block">Sobre o Atelier</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-wardrobe-darkGreen">O seu guarda-roupa, reinventado com delicadeza</h2>
+            <p class="text-wardrobe-muted text-sm sm:text-base leading-relaxed">
+              Muitas vezes sentimos que não temos nada para vestir apenas porque não conseguimos visualizar tudo o que possuímos. O <strong>My Wardrobe</strong> nasceu para unir a praticidade digital ao charme das revistas de moda clássicas.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <!-- Pillar 1 -->
+            <div class="bg-wardrobe-cream rounded-2xl p-7 border border-wardrobe-pink/60 hover:shadow-card transition-all">
+              <div class="w-12 h-12 rounded-full bg-wardrobe-lightPink border border-wardrobe-pink flex items-center justify-center text-wardrobe-darkGreen mb-5">
+                <i data-lucide="camera" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-xl text-wardrobe-darkGreen mb-2">1. Digitalize seu Closet</h3>
+              <p class="text-sm text-wardrobe-muted leading-relaxed">
+                Fotografe suas blusas, saias, vestidos, sapatos e bolsas diretamente pelo celular ou envie da galeria. Categorize por cor e estilo em segundos.
+              </p>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="bg-wardrobe-cream rounded-2xl p-7 border border-wardrobe-pink/60 hover:shadow-card transition-all">
+              <div class="w-12 h-12 rounded-full bg-wardrobe-lightPink border border-wardrobe-pink flex items-center justify-center text-wardrobe-darkGreen mb-5">
+                <i data-lucide="palette" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-xl text-wardrobe-darkGreen mb-2">2. Explore Estéticas</h3>
+              <p class="text-sm text-wardrobe-muted leading-relaxed">
+                De <em>Coquette</em> e <em>Old Money</em> até <em>Streetwear</em> e <em>Dark Academia</em>: descubra como adaptar suas peças atuais ao humor do seu dia.
+              </p>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="bg-wardrobe-cream rounded-2xl p-7 border border-wardrobe-pink/60 hover:shadow-card transition-all">
+              <div class="w-12 h-12 rounded-full bg-wardrobe-lightPink border border-wardrobe-pink flex items-center justify-center text-wardrobe-darkGreen mb-5">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-xl text-wardrobe-darkGreen mb-2">3. Crie Looks Reais</h3>
+              <p class="text-sm text-wardrobe-muted leading-relaxed">
+                Nosso gerador inteligente combina exclusivamente as roupas cadastradas no seu armário para sugerir outfits prontos para vestir.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Aesthetics Preview Strip -->
+      <div class="py-16 bg-wardrobe-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-wardrobe-darkGreen font-semibold">Moodboards</span>
+              <h2 class="font-serif text-3xl text-wardrobe-darkGreen mt-1">Qual é a sua estética hoje?</h2>
+            </div>
+            <button onclick="navigateTo('esteticas')" class="text-sm font-medium text-wardrobe-darkGreen hover:underline flex items-center gap-1.5">
+              <span>Ver todas as 9 estéticas</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div id="home-aesthetics-preview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW 2: STYLE INSPIRATION (ESTÉTICAS) ==================== -->
+    <section id="view-esteticas" class="view-section hidden animate-fade-in py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <span class="font-script text-3xl text-wardrobe-pink block">Style Directory</span>
+          <h1 class="font-serif text-3xl sm:text-5xl text-wardrobe-darkGreen">Estéticas & Inspirações</h1>
+          <p class="text-wardrobe-muted text-sm sm:text-base">
+            Escolha a atmosfera visual que combina com você hoje. Clique em <strong>"Criar Look nesta Estética"</strong> para montar uma combinação automática usando as peças do seu armário.
+          </p>
+        </div>
+
+        <div id="aesthetics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- 9 Aesthetics Cards rendered dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MY CLOSET (MEU ARMÁRIO) ==================== -->
+    <section id="view-armario" class="view-section hidden animate-fade-in py-10 md:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header & Action Button -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-wardrobe-pink/50">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-script text-3xl text-wardrobe-pink">Digital Closet</span>
+              <span id="closet-total-badge" class="bg-wardrobe-lightPink text-wardrobe-darkGreen text-xs font-semibold px-3 py-1 rounded-full border border-wardrobe-pink">0 peças</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl text-wardrobe-darkGreen mt-1">Meu Armário Pessoal</h1>
+            <p class="text-sm text-wardrobe-muted mt-1">Cadastre suas peças reais com foto da câmera ou galeria para montar seus looks.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="openClosetModal()" class="px-6 py-3 rounded-full bg-wardrobe-darkGreen hover:bg-[#193b2d] text-wardrobe-white text-sm font-medium shadow-sm flex items-center gap-2 transition-all">
+              <i data-lucide="plus" class="w-4 h-4 text-wardrobe-pink"></i>
+              <span>Adicionar Nova Peça</span>
+            </button>
+            <button onclick="navigateTo('create')" class="px-5 py-3 rounded-full bg-wardrobe-lightPink hover:bg-wardrobe-pink/40 text-wardrobe-darkGreen border border-wardrobe-pink text-sm font-medium flex items-center gap-2 transition-all">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Gerar Look</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="bg-wardrobe-white rounded-2xl p-4 sm:p-5 border border-wardrobe-pink/60 shadow-sm my-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-center">
+            <!-- Search -->
+            <div class="lg:col-span-4 relative">
+              <i data-lucide="search" class="w-4 h-4 text-wardrobe-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input 
+                type="text" 
+                id="closet-search" 
+                oninput="renderClosetGrid()" 
+                placeholder="Buscar peça por nome..." 
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-wardrobe-cream border border-wardrobe-pink/60 text-sm focus:outline-none focus:border-wardrobe-darkGreen"
+              />
+            </div>
+
+            <!-- Category Filter -->
+            <div class="lg:col-span-4">
+              <select id="closet-filter-category" onchange="renderClosetGrid()" class="w-full px-3.5 py-2.5 rounded-xl bg-wardrobe-cream border border-wardrobe-pink/60 text-sm text-wardrobe-text focus:outline-none focus:border-wardrobe-darkGreen">
+                <option value="all">Todas as Categorias</option>
+                <option value="Blusas e camisas">Blusas e camisas</option>
+                <option value="Calças e saias">Calças e saias</option>
+                <option value="Vestidos">Vestidos</option>
+                <option value="Casacos e terceiras peças">Casacos e terceiras peças</option>
+                <option value="Sapatos">Sapatos</option>
+                <option value="Bolsas">Bolsas</option>
+                <option value="Acessórios">Acessórios</option>
+              </select>
+            </div>
+
+            <!-- Color Filter -->
+            <div class="lg:col-span-3">
+              <select id="closet-filter-color" onchange="renderClosetGrid()" class="w-full px-3.5 py-2.5 rounded-xl bg-wardrobe-cream border border-wardrobe-pink/60 text-sm text-wardrobe-text focus:outline-none focus:border-wardrobe-darkGreen">
+                <option value="all">Todas as Cores</option>
+                <option value="Branco">Branco</option>
+                <option value="Preto">Preto</option>
+                <option value="Bege/Creme">Bege/Creme</option>
+                <option value="Rosa">Rosa</option>
+                <option value="Verde">Verde</option>
+                <option value="Azul">Azul</option>
+                <option value="Marrom">Marrom</option>
+                <option value="Vermelho">Vermelho</option>
+                <option value="Estampado">Estampado</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+
+            <!-- Reset Filters -->
+            <div class="lg:col-span-1 flex justify-end">
+              <button onclick="resetClosetFilters()" title="Limpar filtros" class="w-full lg:w-auto px-3 py-2.5 rounded-xl bg-wardrobe-lightPink/60 hover:bg-wardrobe-pink/40 text-wardrobe-darkGreen text-xs font-medium flex items-center justify-center gap-1">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span class="lg:hidden">Limpar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Closet Items Grid -->
+        <div id="closet-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Empty Closet State -->
+        <div id="closet-empty-state" class="hidden text-center py-16 px-6 bg-wardrobe-white rounded-3xl border border-dashed border-wardrobe-pink max-w-xl mx-auto my-8">
+          <div class="w-16 h-16 rounded-full bg-wardrobe-lightPink mx-auto flex items-center justify-center text-wardrobe-darkGreen mb-4">
+            <i data-lucide="shirt" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-serif text-2xl text-wardrobe-darkGreen mb-2">Nenhuma peça encontrada</h3>
+          <p class="text-sm text-wardrobe-muted mb-6">
+            Adicione suas roupas reais tirando uma foto pelo celular ou escolhendo da galeria para começar a montar seus looks.
+          </p>
+          <button onclick="openClosetModal()" class="px-6 py-3 rounded-full bg-wardrobe-darkGreen text-wardrobe-white text-sm font-medium inline-flex items-center gap-2">
+            <i data-lucide="camera" class="w-4 h-4 text-wardrobe-pink"></i>
+            <span>Adicionar Primeira Peça</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: CREATE AN OUTFIT (GERADOR DE LOOKS) ==================== -->
+    <section id="view-create" class="view-section hidden animate-fade-in py-10 md:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+          <span class="font-script text-3xl text-wardrobe-pink block">Personal Stylist</span>
+          <h1 class="font-serif text-3xl sm:text-5xl text-wardrobe-darkGreen">Create a Look</h1>
+          <p class="text-sm sm:text-base text-wardrobe-muted">
+            Combinações inteligentes criadas <strong>exclusivamente</strong> com as peças cadastradas no seu <em>Meu Armário</em>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Configuration Panel -->
+          <div class="lg:col-span-4 bg-wardrobe-white rounded-3xl p-6 sm:p-7 border border-wardrobe-pink shadow-card space-y-6">
+            <div class="border-b border-wardrobe-pink/40 pb-3">
+              <h2 class="font-serif text-xl text-wardrobe-darkGreen">1. Configure seu Mood</h2>
+              <p class="text-xs text-wardrobe-muted mt-0.5">Escolha o estilo e a ocasião do dia</p>
+            </div>
+
+            <!-- Aesthetic Selection -->
+            <div class="space-y-2">
+              <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen">Estética Desejada</label>
+              <select id="gen-aesthetic" class="w-full px-4 py-3 rounded-xl bg-wardrobe-cream border border-wardrobe-pink/70 text-sm text-wardrobe-text focus:outline-none focus:border-wardrobe-darkGreen">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <!-- Occasion Selection -->
+            <div class="space-y-2">
+              <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen">Ocasião</label>
+              <select id="gen-occasion" class="w-full px-4 py-3 rounded-xl bg-wardrobe-cream border border-wardrobe-pink/70 text-sm text-wardrobe-text focus:outline-none focus:border-wardrobe-darkGreen">
+                <option value="Dia a dia / Casual">Dia a dia / Casual</option>
+                <option value="Trabalho / Estudo">Trabalho / Estudo</option>
+                <option value="Jantar / Encontro">Jantar / Encontro</option>
+                <option value="Festa / Evento">Festa / Evento</option>
+                <option value="Passeio de Fim de Semana">Passeio de Fim de Semana</option>
+              </select>
+            </div>
+
+            <!-- Optional Preferences -->
+            <div class="space-y-2.5">
+              <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen">Preferências Opcionais</label>
+              
+              <label class="flex items-center gap-2.5 text-sm text-wardrobe-text cursor-pointer">
+                <input type="checkbox" id="pref-dress" class="rounded text-wardrobe-darkGreen focus:ring-wardrobe-pink w-4 h-4 accent-[#214D3B]" />
+                <span>Priorizar vestido (peça única)</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 text-sm text-wardrobe-text cursor-pointer">
+                <input type="checkbox" id="pref-outerwear" checked class="rounded text-wardrobe-darkGreen focus:ring-wardrobe-pink w-4 h-4 accent-[#214D3B]" />
+                <span>Incluir casaco / terceira peça (se houver)</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 text-sm text-wardrobe-text cursor-pointer">
+                <input type="checkbox" id="pref-accessories" checked class="rounded text-wardrobe-darkGreen focus:ring-wardrobe-pink w-4 h-4 accent-[#214D3B]" />
+                <span>Incluir bolsa e acessórios (se houver)</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 text-sm text-wardrobe-text cursor-pointer">
+                <input type="checkbox" id="pref-neutrals" class="rounded text-wardrobe-darkGreen focus:ring-wardrobe-pink w-4 h-4 accent-[#214D3B]" />
+                <span>Priorizar cartela neutra</span>
+              </label>
+            </div>
+
+            <button onclick="generateOutfit()" class="w-full py-3.5 px-6 rounded-full bg-wardrobe-darkGreen hover:bg-[#193b2d] text-wardrobe-white font-medium text-sm shadow-md transition-all flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-wardrobe-pink"></i>
+              <span>Gerar Combinação</span>
+            </button>
+          </div>
+
+          <!-- Right Lookbook Output Board -->
+          <div class="lg:col-span-8 space-y-8">
+            
+            <!-- Generated Outfit Display -->
+            <div id="outfit-result-container" class="pinstripe-pink rounded-3xl p-4 sm:p-6 border border-wardrobe-pink shadow-editorial">
+              <div class="bg-wardrobe-white rounded-2xl p-6 sm:p-8 editorial-frame">
+                
+                <!-- Default / Result Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-wardrobe-pink/40">
+                  <div>
+                    <span id="outfit-badge" class="inline-block px-3 py-1 rounded-full bg-wardrobe-lightPink text-wardrobe-darkGreen text-xs font-semibold uppercase tracking-wider">
+                      Pronto para criar
+                    </span>
+                    <h2 id="outfit-title" class="font-serif text-2xl sm:text-3xl text-wardrobe-darkGreen mt-1.5">
+                      Seu Look Personalizado
+                    </h2>
+                  </div>
+
+                  <div id="outfit-actions" class="hidden flex flex-wrap items-center gap-2.5">
+                    <button onclick="generateOutfit()" class="px-4 py-2.5 rounded-full bg-wardrobe-lightPink hover:bg-wardrobe-pink/50 text-wardrobe-darkGreen text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                      <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                      <span>Gerar Outra Combinação</span>
+                    </button>
+                    <button onclick="saveCurrentOutfit()" class="px-4 py-2.5 rounded-full bg-wardrobe-darkGreen hover:bg-[#193b2d] text-wardrobe-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                      <i data-lucide="heart" class="w-3.5 h-3.5 text-wardrobe-pink"></i>
+                      <span>Salvar Favorito</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Dynamic Outfit Pieces Board -->
+                <div id="outfit-pieces-board" class="py-8">
+                  <div class="text-center py-10 max-w-md mx-auto space-y-3">
+                    <div class="w-14 h-14 rounded-full bg-wardrobe-lightPink mx-auto flex items-center justify-center text-wardrobe-darkGreen">
+                      <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-wardrobe-darkGreen">Clique em "Gerar Combinação"</h3>
+                    <p class="text-sm text-wardrobe-muted">
+                      Vamos analisar as peças cadastradas no seu armário e montar uma composição editorial harmônica para você.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Styling Note -->
+                <div id="outfit-styling-note" class="hidden bg-wardrobe-cream rounded-xl p-4 border border-wardrobe-pink/60 text-sm text-wardrobe-text flex items-start gap-3">
+                  <span class="text-lg">🎀</span>
+                  <div>
+                    <strong class="font-serif text-wardrobe-darkGreen block">Nota da Stylist:</strong>
+                    <p id="outfit-note-text" class="text-wardrobe-muted mt-0.5 leading-relaxed"></p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Saved Favorite Outfits Gallery -->
+            <div class="bg-wardrobe-white rounded-3xl p-6 sm:p-8 border border-wardrobe-pink/60">
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <span class="font-script text-2xl text-wardrobe-pink block">Saved Looks</span>
+                  <h3 class="font-serif text-2xl text-wardrobe-darkGreen">Meus Looks Favoritos</h3>
+                </div>
+                <span id="favorites-count-badge" class="text-xs font-semibold bg-wardrobe-lightPink text-wardrobe-darkGreen px-3 py-1 rounded-full border border-wardrobe-pink">0 salvos</span>
+              </div>
+
+              <div id="saved-outfits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Saved outfits rendered via JS -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: THE BLOG — FOR THE GIRLS ==================== -->
+    <section id="view-blog" class="view-section hidden animate-fade-in py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <span class="font-script text-3xl text-wardrobe-pink block">Editorial Journal</span>
+          <h1 class="font-serif text-3xl sm:text-5xl text-wardrobe-darkGreen">The Blog — For The Girls</h1>
+          <p class="text-sm sm:text-base text-wardrobe-muted">
+            Guias práticos de estilo, organização de closet, teoria das cores e inspirações para construir um guarda-roupa funcional e cheio de personalidade.
+          </p>
+        </div>
+
+        <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- 6 Complete Articles rendered dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: FOUNDER'S LOOKBOOK — A DONA! ==================== -->
+    <section id="view-lookbook" class="view-section hidden animate-fade-in py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Editorial Header + Admin Auth Controls -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-wardrobe-pink/50 mb-10">
+          <div>
+            <span class="font-script text-3xl text-wardrobe-pink block">Curadoria Exclusiva</span>
+            <h1 class="font-serif text-3xl sm:text-5xl text-wardrobe-darkGreen">Founder's Lookbook — A Dona!</h1>
+            <p class="text-sm sm:text-base text-wardrobe-muted mt-2 max-w-2xl">
+              Inspirações oficiais assinadas pela fundadora do <strong>My Wardrobe</strong>. Combinações autorais para salvar como referência.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Admin Status & Toggle -->
+            <div id="admin-controls-logged-out">
+              <button onclick="openAdminLoginModal()" class="px-4 py-2.5 rounded-full bg-wardrobe-white hover:bg-wardrobe-lightPink/70 text-wardrobe-darkGreen border border-wardrobe-pink text-xs font-semibold flex items-center gap-2 transition-all">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                <span>Área da Fundadora (Admin)</span>
+              </button>
+            </div>
+
+            <div id="admin-controls-logged-in" class="hidden flex items-center gap-2.5">
+              <button onclick="openLookbookEditorModal()" class="px-5 py-2.5 rounded-full bg-wardrobe-darkGreen hover:bg-[#193b2d] text-wardrobe-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all">
+                <i data-lucide="plus" class="w-4 h-4 text-wardrobe-pink"></i>
+                <span>Publicar Novo Look</span>
+              </button>
+              <button onclick="logoutAdmin()" class="px-3.5 py-2.5 rounded-full bg-wardrobe-lightPink text-wardrobe-darkGreen border border-wardrobe-pink text-xs font-medium flex items-center gap-1.5 hover:bg-wardrobe-pink/40">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                <span>Sair</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Active Banner -->
+        <div id="admin-active-banner" class="hidden mb-8 bg-wardrobe-lightPink/80 border border-wardrobe-pink rounded-2xl px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm text-wardrobe-darkGreen">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-5 h-5 text-wardrobe-darkGreen"></i>
+            <span><strong>Modo Administradora Ativo:</strong> Você pode publicar, editar e excluir looks oficiais do Lookbook.</span>
+          </div>
+        </div>
+
+        <!-- Lookbook Masonry / Editorial Grid -->
+        <div id="lookbook-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Rendered dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: WISHLIST & SHOPPING INSPIRATION ==================== -->
+    <section id="view-wishlist" class="view-section hidden animate-fade-in py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-script text-3xl text-wardrobe-pink block">Curated Desires</span>
+            <h1 class="font-serif text-3xl sm:text-5xl text-wardrobe-darkGreen">Wishlist & Shopping Inspiration</h1>
+            <p class="text-sm sm:text-base text-wardrobe-muted mt-2 max-w-2xl">
+              Peças-chave para completar seu guarda-roupa. Pesquise referências reais ou adicione seus próprios desejos à sua lista.
+            </p>
+          </div>
+
+          <button onclick="openWishlistModal()" class="self-start md:self-auto px-5 py-3 rounded-full bg-wardrobe-darkGreen hover:bg-[#193b2d] text-wardrobe-white text-sm font-medium flex items-center gap-2 shadow-sm">
+            <i data-lucide="plus" class="w-4 h-4 text-wardrobe-pink"></i>
+            <span>Adicionar à Wishlist</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2 mb-8">
+          <button onclick="filterWishlist('all')" data-wish-cat="all" class="wish-filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-wardrobe-darkGreen text-wardrobe-white border border-wardrobe-darkGreen transition-all">Todos</button>
+          <button onclick="filterWishlist('Bolsas')" data-wish-cat="Bolsas" class="wish-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-wardrobe-white text-wardrobe-darkGreen border border-wardrobe-pink hover:bg-wardrobe-lightPink transition-all">Bolsas</button>
+          <button onclick="filterWishlist('Sapatos')" data-wish-cat="Sapatos" class="wish-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-wardrobe-white text-wardrobe-darkGreen border border-wardrobe-pink hover:bg-wardrobe-lightPink transition-all">Sapatos</button>
+          <button onclick="filterWishlist('Roupas')" data-wish-cat="Roupas" class="wish-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-wardrobe-white text-wardrobe-darkGreen border border-wardrobe-pink hover:bg-wardrobe-lightPink transition-all">Roupas</button>
+          <button onclick="filterWishlist('Acessórios')" data-wish-cat="Acessórios" class="wish-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-wardrobe-white text-wardrobe-darkGreen border border-wardrobe-pink hover:bg-wardrobe-lightPink transition-all">Acessórios</button>
+        </div>
+
+        <!-- Wishlist Grid -->
+        <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Rendered dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-wardrobe-darkGreen text-wardrobe-cream mt-16 border-t-4 border-wardrobe-pink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <div>
+          <span class="font-serif text-2xl text-wardrobe-white block">My Wardrobe</span>
+          <span class="font-script text-xl text-wardrobe-pink block">Dress like your mood.</span>
+          <p class="text-xs text-wardrobe-cream/75 mt-2 max-w-xs leading-relaxed">
+            Seu closet digital pessoal para organizar peças reais, explorar estéticas e criar combinações com elegância.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-4 justify-start md:justify-center text-xs uppercase tracking-wider">
+          <button onclick="navigateTo('home')" class="hover:text-wardrobe-pink transition-colors">Home</button>
+          <button onclick="navigateTo('esteticas')" class="hover:text-wardrobe-pink transition-colors">Estéticas</button>
+          <button onclick="navigateTo('armario')" class="hover:text-wardrobe-pink transition-colors">Meu Armário</button>
+          <button onclick="navigateTo('create')" class="hover:text-wardrobe-pink transition-colors">Create a Look</button>
+          <button onclick="navigateTo('blog')" class="hover:text-wardrobe-pink transition-colors">Blog</button>
+          <button onclick="navigateTo('lookbook')" class="hover:text-wardrobe-pink transition-colors">Lookbook</button>
+          <button onclick="navigateTo('wishlist')" class="hover:text-wardrobe-pink transition-colors">Wishlist</button>
+        </div>
+
+        <div class="md:text-right text-xs text-wardrobe-cream/70 space-y-1">
+          <p>Feito com delicadeza & curadoria editorial 🎀</p>
+          <p>© <span id="footer-year">2026</span> My Wardrobe. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- MODAL 1: ADD / EDIT CLOSET ITEM -->
+  <div id="modal-closet" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-wardrobe-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-wardrobe-pink shadow-2xl my-8 relative animate-fade-in">
+      <button onclick="closeClosetModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-wardrobe-lightPink text-wardrobe-darkGreen flex items-center justify-center hover:bg-wardrobe-pink/50">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <span class="font-script text-2xl text-wardrobe-pink block">Closet Digital</span>
+      <h2 id="closet-modal-title" class="font-serif text-2xl text-wardrobe-darkGreen mb-5">Adicionar Peça ao Armário</h2>
+
+      <form id="closet-form" onsubmit="handleClosetFormSubmit(event)" class="space-y-4">
+        <input type="hidden" id="closet-item-id" />
+
+        <!-- Photo Capture / Upload Area -->
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-2">Fotografia da Peça *</label>
+          
+          <div class="flex flex-col sm:flex-row gap-4 items-center bg-wardrobe-white p-4 rounded-2xl border border-wardrobe-pink/70">
+            <div class="w-28 h-32 rounded-xl bg-wardrobe-lightPink/60 border border-wardrobe-pink flex items-center justify-center overflow-hidden shrink-0">
+              <img id="closet-photo-preview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+              <div id="closet-photo-placeholder" class="text-center p-2 text-wardrobe-darkGreen/70">
+                <i data-lucide="image" class="w-6 h-6 mx-auto mb-1"></i>
+                <span class="text-[11px] block">Sem foto</span>
+              </div>
+            </div>
+
+            <div class="flex-1 space-y-2.5 w-full">
+              <!-- Camera Input (Mobile) -->
+              <label class="w-full cursor-pointer px-4 py-2.5 rounded-xl bg-wardrobe-darkGreen text-wardrobe-white text-xs font-medium flex items-center justify-center gap-2 hover:bg-[#193b2d] transition-colors">
+                <i data-lucide="camera" class="w-4 h-4 text-wardrobe-pink"></i>
+                <span>Tirar Foto com Câmera</span>
+                <input type="file" accept="image/*" capture="environment" onchange="handleImageUpload(event, 'closet')" class="hidden" />
+              </label>
+
+              <!-- Gallery Input -->
+              <label class="w-full cursor-pointer px-4 py-2.5 rounded-xl bg-wardrobe-lightPink text-wardrobe-darkGreen border border-wardrobe-pink text-xs font-medium flex items-center justify-center gap-2 hover:bg-wardrobe-pink/40 transition-colors">
+                <i data-lucide="upload" class="w-4 h-4"></i>
+                <span>Escolher da Galeria</span>
+                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'closet')" class="hidden" />
+              </label>
+              <p class="text-[11px] text-wardrobe-muted text-center">As imagens são otimizadas automaticamente para salvar no seu armário.</p>
+            </div>
+          </div>
+          <input type="hidden" id="closet-photo-data" />
+        </div>
+
+        <!-- Item Name -->
+        <div>
+          <label for="closet-name" class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Nome da Peça *</label>
+          <input type="text" id="closet-name" required placeholder="Ex: Camisa branca de tricoline, Saia midi plissada..." class="w-full px-4 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm focus:outline-none focus:border-wardrobe-darkGreen" />
+        </div>
+
+        <!-- Category & Color -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="closet-category" class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Categoria *</label>
+            <select id="closet-category" required class="w-full px-3.5 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm focus:outline-none focus:border-wardrobe-darkGreen">
+              <option value="Blusas e camisas">Blusas e camisas</option>
+              <option value="Calças e saias">Calças e saias</option>
+              <option value="Vestidos">Vestidos</option>
+              <option value="Casacos e terceiras peças">Casacos e terceiras peças</option>
+              <option value="Sapatos">Sapatos</option>
+              <option value="Bolsas">Bolsas</option>
+              <option value="Acessórios">Acessórios</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="closet-color" class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Cor Principal *</label>
+            <select id="closet-color" required class="w-full px-3.5 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm focus:outline-none focus:border-wardrobe-darkGreen">
+              <option value="Branco">Branco</option>
+              <option value="Preto">Preto</option>
+              <option value="Bege/Creme">Bege/Creme</option>
+              <option value="Rosa">Rosa</option>
+              <option value="Verde">Verde</option>
+              <option value="Azul">Azul</option>
+              <option value="Marrom">Marrom</option>
+              <option value="Vermelho">Vermelho</option>
+              <option value="Estampado">Estampado</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Aesthetics Multi-Select Checkboxes -->
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Estéticas Compatíveis (Opcional)</label>
+          <div id="closet-aesthetics-checkboxes" class="flex flex-wrap gap-1.5 bg-wardrobe-white p-3 rounded-xl border border-wardrobe-pink/70 max-h-32 overflow-y-auto">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeClosetModal()" class="px-5 py-2.5 rounded-full text-xs font-semibold text-wardrobe-muted hover:bg-wardrobe-lightPink/50">Cancelar</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-wardrobe-darkGreen text-wardrobe-white text-xs font-semibold hover:bg-[#193b2d] shadow-sm">Salvar Peça</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BLOG ARTICLE READER -->
+  <div id="modal-article" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-wardrobe-cream rounded-3xl max-w-3xl w-full overflow-hidden border border-wardrobe-pink shadow-2xl my-8 relative animate-fade-in">
+      <button onclick="closeArticleModal()" class="fixed sm:absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-wardrobe-white/95 text-wardrobe-darkGreen border border-wardrobe-pink flex items-center justify-center shadow-md hover:bg-wardrobe-lightPink">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="h-64 sm:h-80 w-full relative">
+        <img id="article-modal-img" src="" alt="Capa do Artigo" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute bottom-5 left-6 right-6 text-white">
+          <span id="article-modal-cat" class="px-3 py-1 rounded-full bg-wardrobe-pink text-wardrobe-darkGreen text-xs font-semibold uppercase tracking-wider"></span>
+          <h2 id="article-modal-title" class="font-serif text-2xl sm:text-4xl mt-2 leading-tight"></h2>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-10 space-y-5 max-h-[60vh] overflow-y-auto">
+        <div id="article-modal-content" class="prose prose-sm sm:prose-base text-wardrobe-text space-y-4 leading-relaxed">
+          <!-- Full editorial text rendered here -->
+        </div>
+
+        <div class="pt-6 border-t border-wardrobe-pink/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span class="font-script text-2xl text-wardrobe-darkGreen">My Wardrobe Editorial</span>
+          <button onclick="closeArticleModal(); navigateTo('create')" class="px-5 py-2.5 rounded-full bg-wardrobe-darkGreen text-wardrobe-white text-xs font-semibold flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-wardrobe-pink"></i>
+            <span>Aplicar Dicas no Gerador de Looks</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADMIN LOGIN (FOUNDER'S LOOKBOOK) -->
+  <div id="modal-admin-login" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-wardrobe-cream rounded-3xl max-w-md w-full p-6 sm:p-8 border border-wardrobe-pink shadow-2xl relative animate-fade-in">
+      <button onclick="closeAdminLoginModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-wardrobe-lightPink text-wardrobe-darkGreen flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="w-12 h-12 rounded-full bg-wardrobe-lightPink border border-wardrobe-pink flex items-center justify-center text-wardrobe-darkGreen mb-4">
+        <i data-lucide="key-round" class="w-5 h-5"></i>
+      </div>
+      <h2 class="font-serif text-2xl text-wardrobe-darkGreen">Acesso da Fundadora</h2>
+      <p class="text-xs text-wardrobe-muted mt-1 mb-5">
+        Área protegida para publicação e edição oficial no <strong>Founder's Lookbook</strong>.
+      </p>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">E-mail da Administradora</label>
+          <input type="email" id="admin-email" required placeholder="founder@mywardrobe.com" value="founder@mywardrobe.com" class="w-full px-4 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm focus:outline-none focus:border-wardrobe-darkGreen" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Senha / PIN de Acesso</label>
+          <input type="password" id="admin-password" required placeholder="Digite a senha..." class="w-full px-4 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm focus:outline-none focus:border-wardrobe-darkGreen" />
+          <p class="text-[11px] text-wardrobe-muted mt-1.5 bg-wardrobe-lightPink/70 px-3 py-1.5 rounded-lg border border-wardrobe-pink/50">
+            <strong>Senha padrão de demonstração:</strong> <code class="font-mono text-wardrobe-darkGreen font-bold">wardrobe2026</code> (pode ser alterada nas configurações).
+          </p>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-full bg-wardrobe-darkGreen text-wardrobe-white text-sm font-medium hover:bg-[#193b2d] transition-colors">
+          Entrar como Fundadora
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADD / EDIT FOUNDER LOOKBOOK POST -->
+  <div id="modal-lookbook-editor" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-wardrobe-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-wardrobe-pink shadow-2xl my-8 relative animate-fade-in">
+      <button onclick="closeLookbookEditorModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-wardrobe-lightPink text-wardrobe-darkGreen flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <span class="font-script text-2xl text-wardrobe-pink block">A Dona!</span>
+      <h2 id="lookbook-modal-title" class="font-serif text-2xl text-wardrobe-darkGreen mb-5">Publicar Look no Lookbook</h2>
+
+      <form onsubmit="handleLookbookFormSubmit(event)" class="space-y-4">
+        <input type="hidden" id="lookbook-post-id" />
+
+        <!-- Photo -->
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-2">Fotografia do Look *</label>
+          <div class="flex items-center gap-4 bg-wardrobe-white p-3.5 rounded-2xl border border-wardrobe-pink/70">
+            <img id="lookbook-photo-preview" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="Preview Lookbook" class="w-20 h-24 rounded-xl object-cover border border-wardrobe-pink" />
+            <div class="flex-1 space-y-2">
+              <label class="cursor-pointer px-4 py-2 rounded-xl bg-wardrobe-lightPink text-wardrobe-darkGreen border border-wardrobe-pink text-xs font-semibold inline-flex items-center gap-2 hover:bg-wardrobe-pink/40">
+                <i data-lucide="camera" class="w-4 h-4"></i>
+                <span>Enviar / Tirar Foto</span>
+                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'lookbook')" class="hidden" />
+              </label>
+              <input type="url" id="lookbook-photo-url" placeholder="Ou cole uma URL de imagem..." oninput="syncLookbookPreviewUrl(this.value)" class="w-full px-3 py-1.5 rounded-lg bg-wardrobe-cream border border-wardrobe-pink/60 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Título da Publicação *</label>
+          <input type="text" id="lookbook-title" required placeholder="Ex: Domingo de Brunch em Paris" class="w-full px-4 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm focus:outline-none focus:border-wardrobe-darkGreen" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Estética *</label>
+          <select id="lookbook-aesthetic" required class="w-full px-4 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm focus:outline-none focus:border-wardrobe-darkGreen">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Descrição & Dicas de Styling *</label>
+          <textarea id="lookbook-description" rows="3" required placeholder="Conte os detalhes das peças, texturas e onde usar..." class="w-full px-4 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm focus:outline-none focus:border-wardrobe-darkGreen"></textarea>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeLookbookEditorModal()" class="px-5 py-2.5 rounded-full text-xs font-semibold text-wardrobe-muted">Cancelar</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-wardrobe-darkGreen text-wardrobe-white text-xs font-semibold hover:bg-[#193b2d]">Publicar Agora</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ADD WISHLIST ITEM -->
+  <div id="modal-wishlist" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-wardrobe-cream rounded-3xl max-w-md w-full p-6 sm:p-8 border border-wardrobe-pink shadow-2xl my-8 relative animate-fade-in">
+      <button onclick="closeWishlistModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-wardrobe-lightPink text-wardrobe-darkGreen flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <span class="font-script text-2xl text-wardrobe-pink block">Wishlist</span>
+      <h2 class="font-serif text-2xl text-wardrobe-darkGreen mb-5">Adicionar Desejo de Moda</h2>
+
+      <form onsubmit="handleWishlistSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Nome da Peça *</label>
+          <input type="text" id="wish-name" required placeholder="Ex: Sapatilha Mary Jane Verniz" class="w-full px-4 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Categoria *</label>
+            <select id="wish-category" class="w-full px-3 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm">
+              <option value="Bolsas">Bolsas</option>
+              <option value="Sapatos">Sapatos</option>
+              <option value="Roupas">Roupas</option>
+              <option value="Acessórios">Acessórios</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Estética *</label>
+            <select id="wish-aesthetic" class="w-full px-3 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Descrição *</label>
+          <input type="text" id="wish-desc" required placeholder="Por que essa peça combina com seu armário?" class="w-full px-4 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-wardrobe-darkGreen mb-1.5">Foto (Upload ou URL opcional)</label>
+          <div class="flex items-center gap-2">
+            <label class="cursor-pointer px-3.5 py-2.5 rounded-xl bg-wardrobe-lightPink text-wardrobe-darkGreen border border-wardrobe-pink text-xs font-semibold shrink-0">
+              <span>Escolher Foto</span>
+              <input type="file" accept="image/*" onchange="handleImageUpload(event, 'wishlist')" class="hidden" />
+            </label>
+            <input type="text" id="wish-photo" placeholder="Ou URL da imagem..." class="w-full px-3 py-2.5 rounded-xl bg-wardrobe-white border border-wardrobe-pink/70 text-xs" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeWishlistModal()" class="px-4 py-2.5 rounded-full text-xs font-semibold text-wardrobe-muted">Cancelar</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-wardrobe-darkGreen text-wardrobe-white text-xs font-semibold">Adicionar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: CONFIRMATION DIALOG (Replaces confirm) -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-wardrobe-cream rounded-3xl max-w-sm w-full p-6 border border-wardrobe-pink shadow-2xl text-center space-y-4 animate-fade-in">
+      <div class="w-12 h-12 rounded-full bg-wardrobe-lightPink text-wardrobe-darkGreen mx-auto flex items-center justify-center">
+        <i data-lucide="alert-circle" class="w-6 h-6"></i>
+      </div>
+      <h3 id="confirm-title" class="font-serif text-xl text-wardrobe-darkGreen">Confirmar ação</h3>
+      <p id="confirm-message" class="text-sm text-wardrobe-muted"></p>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button onclick="closeConfirmModal()" class="px-5 py-2.5 rounded-full bg-wardrobe-white border border-wardrobe-pink text-xs font-semibold text-wardrobe-text">Cancelar</button>
+        <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-full bg-wardrobe-darkGreen text-wardrobe-white text-xs font-semibold">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. CURATED DATA: 9 AESTHETICS, BLOG ARTICLES, SEED DATA
+    // ---------------------------------------------------------
+    const AESTHETICS_DATA = [
+      {
+        id: 'Coquette',
+        name: 'Coquette',
+        tagline: 'Laços, rendas & feminilidade romântica',
+        description: 'Inspirada na delicadeza clássica: laços de cetim, tons de rosa pastel, pérolas, cardigãs ajustados, sapatilhas e tecidos fluidos.',
+        colors: ['#F8E8E9', '#E8A9BA', '#FFF9F4', '#242321'],
+        preferredColors: ['Rosa', 'Branco', 'Bege/Creme', 'Preto'],
+        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'Old Money',
+        name: 'Old Money',
+        tagline: 'Elegância atemporal & luxo discreto',
+        description: 'Alfaiataria impecável, tricôs nos ombros, mocassins, camisas de botão estruturadas, linho e uma paleta neutra sofisticada.',
+        colors: ['#FFF9F4', '#D8CBB8', '#214D3B', '#1B2A4A'],
+        preferredColors: ['Branco', 'Bege/Creme', 'Azul', 'Verde', 'Marrom', 'Preto'],
+        image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'Dark Academia',
+        name: 'Dark Academia',
+        tagline: 'Literatura clássica, xadrez & outono',
+        description: 'Blazers de tweed ou lã, suéteres de gola alta, saias plissadas, mocassins escuros e tons terrosos profundos.',
+        colors: ['#3B2820', '#214D3B', '#242321', '#C8B6A6'],
+        preferredColors: ['Marrom', 'Preto', 'Verde', 'Bege/Creme', 'Vermelho'],
+        image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'Clean Girl',
+        name: 'Clean Girl',
+        tagline: 'Minimalismo fresco & esforço zero',
+        description: 'Peças básicas de corte limpo, regatas caneladas, calças de alfaiataria leves, tênis brancos e acessórios dourados minimalistas.',
+        colors: ['#FFFFFF', '#F5EFE6', '#D4C5B9', '#242321'],
+        preferredColors: ['Branco', 'Bege/Creme', 'Preto', 'Azul'],
+        image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'Casual Chic',
+        name: 'Casual Chic',
+        tagline: 'O equilíbrio perfeito entre conforto e polimento',
+        description: 'Jeans reto combinado com camisa social ou blazer leve, bolsas estruturadas e sapatos confortáveis com acabamento refinado.',
+        colors: ['#3B5998', '#FFFFFF', '#E8A9BA', '#214D3B'],
+        preferredColors: ['Azul', 'Branco', 'Bege/Creme', 'Preto', 'Rosa'],
+        image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'Preppy',
+        name: 'Preppy',
+        tagline: 'Clássico colegial & charme Ivy League',
+        description: 'Golas polo, suéteres listrados, minissaias pregas, meias aparentes, tiaras e combinações de verde-escuro com rosa ou marinho.',
+        colors: ['#214D3B', '#E8A9BA', '#FFFFFF', '#1E3A5F'],
+        preferredColors: ['Verde', 'Rosa', 'Branco', 'Azul', 'Vermelho'],
+        image: 'https://images.unsplash.com/photo-1550614000-4895a10e1bfd?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'Streetwear',
+        name: 'Streetwear',
+        tagline: 'Atitude urbana, proporções amplas & conforto',
+        description: 'Modelagens oversized, jaquetas bomber ou couro, calças cargo ou wide leg, tênis marcantes e óculos de sol retrô.',
+        colors: ['#242321', '#8E8D8A', '#214D3B', '#FFFFFF'],
+        preferredColors: ['Preto', 'Branco', 'Azul', 'Verde', 'Estampado'],
+        image: 'https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'Y2K',
+        name: 'Y2K',
+        tagline: 'Nostalgia anos 2000 & brilho divertido',
+        description: 'Baby tees, cintura baixa ou saias curtas, bolsas baguete no ombro, óculos coloridos e toques de rosa vibrante.',
+        colors: ['#E8A9BA', '#FF69B4', '#87CEEB', '#FFFFFF'],
+        preferredColors: ['Rosa', 'Azul', 'Branco', 'Estampado', 'Preto'],
+        image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'Vintage',
+        name: 'Vintage',
+        tagline: 'Tesouros retrô & romantismo atemporal',
+        description: 'Silhuetas inspiradas nas décadas de 50 a 90: vestidos midi florais ou poá, lenços no pescoço, óculos gatinho e bolsas clássicas.',
+        colors: ['#E8A9BA', '#FFF9F4', '#8B2635', '#214D3B'],
+        preferredColors: ['Estampado', 'Vermelho', 'Bege/Creme', 'Rosa', 'Verde', 'Marrom'],
+        image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const BLOG_ARTICLES = [
+      {
+        id: 'descobrir-estetica',
+        title: 'Como descobrir sua estética pessoal sem perder sua essência',
+        category: 'Autoconhecimento & Estilo',
+        readTime: '4 min de leitura',
+        cover: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80',
+        intro: 'Entre tantas tendências no Pinterest e TikTok, encontrar o seu estilo assinatura começa observando o que você já ama vestir.',
+        paragraphs: [
+          'Descobrir sua estética pessoal não significa escolher uma única caixa rígida e descartar todo o resto do seu guarda-roupa. Na verdade, as mulheres mais elegantes combinam duas ou três referências principais — como a suavidade do Coquette com a estrutura do Old Money.',
+          'Comece fazendo uma auditoria afetiva no seu armário: separe as 5 peças que fazem você se sentir mais confiante instantaneamente. Observe os tecidos, os cortes e as cores dessas peças. Elas são mais estruturadas ou fluidas? Têm detalhes românticos ou linhas minimalistas?',
+          'Use o painel de Estéticas aqui do My Wardrobe para testar combinações com as roupas que você já tem antes de comprar qualquer novidade. Quando você veste o seu humor com intenção, a moda deixa de ser uma obrigação e vira expressão.'
+        ]
+      },
+      {
+        id: 'organizar-closet',
+        title: 'Como organizar o closet como uma boutique editorial',
+        category: 'Organização',
+        readTime: '5 min de leitura',
+        cover: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80',
+        intro: 'Um armário visualmente calmo economiza tempo todas as manhãs e revela peças incríveis que estavam esquecidas.',
+        paragraphs: [
+          'O segredo de um closet funcional é a visibilidade. Quando as peças ficam empilhadas sem critério, acabamos repetindo sempre os mesmos 20% do guarda-roupa. Padronizar os cabides — de preferência em veludo fino ou madeira clara — cria harmonia imediata.',
+          'Organize primeiro por categoria (blusas, calças, saias, vestidos, casacos) e, dentro de cada categoria, crie um degradê de cores: do branco e creme até os tons escuros. Isso facilita encontrar exatamente o que você precisa em segundos.',
+          'Por fim, mantenha seu catálogo atualizado na aba Meu Armário. Ter suas roupas fotografadas no celular permite planejar looks até mesmo fora de casa ou evitar compras duplicadas.'
+        ]
+      },
+      {
+        id: 'combinar-cores',
+        title: 'Guia prático de como combinar cores com elegância',
+        category: 'Colorimetria & Styling',
+        readTime: '4 min de leitura',
+        cover: 'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=900&q=80',
+        intro: 'Aprenda a fórmula das três cores e descubra por que verde-escuro e rosa pastel formam a dupla mais sofisticada da estação.',
+        paragraphs: [
+          'Se você tem receio de errar nas combinações cromáticas, adote a regra clássica das três cores: escolha uma cor base neutra (como creme, branco, preto ou jeans), uma cor secundária para dar profundidade e um ponto de destaque nos acessórios.',
+          'Combinações análogas — cores vizinhas no círculo cromático, como rosa suave e vermelho cereja — criam um visual moderno e editorial. Já as cores complementares suaves, como o verde-musgo ou verde-escuro com rosa pastel, trazem contraste refinado sem pesar.',
+          'Lembre-se também das texturas: um look monocromático todo em creme fica extremamente rico quando mistura tricô, alfaiataria e couro.'
+        ]
+      },
+      {
+        id: 'looks-pecas-basicas',
+        title: 'Como transformar peças básicas em produções memoráveis',
+        category: 'Guarda-Roupa Cápsula',
+        readTime: '5 min de leitura',
+        cover: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=80',
+        intro: 'Uma camiseta branca e um jeans reto são telas em branco. Veja como o truque da terceira peça muda tudo.',
+        paragraphs: [
+          'As peças básicas são a espinha dorsal de qualquer closet inteligente. No entanto, o que eleva uma produção simples ao nível de revista de moda é o styling intencional.',
+          'A técnica mais eficaz é a "Regra da Terceira Peça": além da parte de cima e da parte de baixo, adicione um elemento extra — um blazer estruturado, um cardigã jogado nos ombros, um colete de alfaiataria ou um trench coat leve.',
+          'Pequenos ajustes também transformam a silhueta: dobrar os punhos da camisa, marcar a cintura com um cinto fino ou trocar o tênis casual por uma sapatilha ou mocassim altera completamente a proposta do look.'
+        ]
+      },
+      {
+        id: 'inspiracoes-moda',
+        title: 'Inspirações de moda atemporais que nunca saem de cena',
+        category: 'Tendências & História',
+        readTime: '4 min de leitura',
+        cover: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=900&q=80',
+        intro: 'Do charme parisiense dos anos 60 ao minimalismo dos anos 90: referências eternas para salvar no seu moodboard.',
+        paragraphs: [
+          'As microtendências passam rápido, mas certos códigos visuais atravessam décadas intactos. O estilo parisiense clássico — com listras breton, sapatilhas delicadas, trench coats e lábios naturais — continua sendo sinônimo de elegância sem esforço.',
+          'Ao mesmo tempo, o minimalismo dos anos 90 nos ensinou o poder das linhas retas, vestidos slip dress e óculos de sol ovais. Misturar elementos retrô com peças contemporâneas impede que o visual pareça fantasia.',
+          'Visite a aba Founder’s Lookbook para ver como aplicamos essas referências históricas em produções reais e atuais.'
+        ]
+      },
+      {
+        id: 'acessorios-e-bolsas',
+        title: 'O poder dos acessórios e bolsas para finalizar o look',
+        category: 'Detalhes',
+        readTime: '3 min de leitura',
+        cover: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80',
+        intro: 'Laços, lenços de seda, bolsas estruturadas e joias delicadas: os detalhes que assinam sua personalidade.',
+        paragraphs: [
+          'Muitas vezes um look parece inacabado simplesmente porque faltam os pontos de luz e textura que os acessórios proporcionam. Uma bolsa de ombro estruturada ou uma bolsa baguete clássica trazem acabamento imediato.',
+          'Os acessórios de cabelo voltaram com força total: presilhas de laço em veludo ou cetim, tiaras acolchoadas e lenços amarrados no rabo de cavalo adicionam charme feminino instantâneo.',
+          'Cadastre também suas bolsas, cintos, óculos e sapatos no Meu Armário para que o gerador de looks possa incluí-los nas suas combinações diárias.'
+        ]
+      }
+    ];
+
+    const DEFAULT_CLOSET_ITEMS = [
+      {
+        id: 'seed-1',
+        name: 'Camisa Branca Clássica de Algodão',
+        category: 'Blusas e camisas',
+        color: 'Branco',
+        aesthetics: ['Old Money', 'Clean Girl', 'Casual Chic', 'Preppy'],
+        photo: 'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'seed-2',
+        name: 'Cardigã Rosa Pastel Delicado',
+        category: 'Casacos e terceiras peças',
+        color: 'Rosa',
+        aesthetics: ['Coquette', 'Preppy', 'Vintage'],
+        photo: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'seed-3',
+        name: 'Saia Midi Plissada Creme',
+        category: 'Calças e saias',
+        color: 'Bege/Creme',
+        aesthetics: ['Coquette', 'Old Money', 'Vintage', 'Dark Academia'],
+        photo: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'seed-4',
+        name: 'Calça Jeans Reta Azul Clássico',
+        category: 'Calças e saias',
+        color: 'Azul',
+        aesthetics: ['Casual Chic', 'Clean Girl', 'Streetwear', 'Y2K'],
+        photo: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'seed-5',
+        name: 'Vestido Floral Romântico Vintage',
+        category: 'Vestidos',
+        color: 'Estampado',
+        aesthetics: ['Coquette', 'Vintage'],
+        photo: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'seed-6',
+        name: 'Bolsa de Ombro Estruturada Preta',
+        category: 'Bolsas',
+        color: 'Preto',
+        aesthetics: ['Old Money', 'Dark Academia', 'Casual Chic', 'Clean Girl', 'Y2K'],
+        photo: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'seed-7',
+        name: 'Sapatilha Clássica Bicolor',
+        category: 'Sapatos',
+        color: 'Bege/Creme',
+        aesthetics: ['Coquette', 'Old Money', 'Preppy', 'Casual Chic'],
+        photo: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    const DEFAULT_LOOKBOOK_POSTS = [
+      {
+        id: 'lb-1',
+        title: 'Chá da Tarde & Laços de Cetim',
+        aesthetic: 'Coquette',
+        description: 'Combinação de saia midi fluida com cardigã leve e detalhes delicados. Ideal para um café com as amigas ou passeio em livrarias.',
+        photo: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+        date: 'Curadoria da Fundadora'
+      },
+      {
+        id: 'lb-2',
+        title: 'Alfaiataria Serena para Segunda-Feira',
+        aesthetic: 'Old Money',
+        description: 'Camisa branca estruturada combinada com tons neutros de creme e verde-oliva. Elegância silenciosa que transmite confiança.',
+        photo: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80',
+        date: 'Curadoria da Fundadora'
+      },
+      {
+        id: 'lb-3',
+        title: 'Biblioteca Antiga & Outono',
+        aesthetic: 'Dark Academia',
+        description: 'Sobreposição de texturas quentes com blazer xadrez, gola alta e mocassim clássico para dias mais frescos.',
+        photo: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80',
+        date: 'Curadoria da Fundadora'
+      }
+    ];
+
+    const DEFAULT_WISHLIST_ITEMS = [
+      {
+        id: 'w-1',
+        name: 'Sapatilha Mary Jane Verniz com Laço',
+        category: 'Sapatos',
+        aesthetic: 'Coquette',
+        description: 'Clássica, confortável e perfeita para elevar vestidos e saias midi.',
+        photo: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'w-2',
+        name: 'Bolsa Baguete Estruturada Creme',
+        category: 'Bolsas',
+        aesthetic: 'Old Money',
+        description: 'Tamanho ideal para o dia a dia com acabamento atemporal e ferragens douradas.',
+        photo: 'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'w-3',
+        name: 'Blazer de Alfaiataria Verde Escuro',
+        category: 'Roupas',
+        aesthetic: 'Preppy',
+        description: 'Terceira peça versátil que transforma qualquer jeans básico em um look editorial.',
+        photo: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'w-4',
+        name: 'Óculos de Sol Oval Retrô Tartaruga',
+        category: 'Acessórios',
+        aesthetic: 'Clean Girl',
+        description: 'Acessório assinatura para dias ensolarados com estética anos 90.',
+        photo: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. PERSISTENT STATE MANAGEMENT
+    // ---------------------------------------------------------
+    const STORAGE_KEYS = {
+      CLOSET: 'mywardrobe_closet_v1',
+      FAVORITES: 'mywardrobe_favorites_v1',
+      LOOKBOOK: 'mywardrobe_lookbook_v1',
+      WISHLIST: 'mywardrobe_wishlist_v1',
+      ADMIN: 'mywardrobe_admin_session_v1'
+    };
+
+    let state = {
+      closet: [],
+      favorites: [],
+      lookbook: [],
+      wishlist: [],
+      isAdmin: false,
+      currentGeneratedOutfit: null,
+      wishlistFilter: 'all'
+    };
+
+    function loadState() {
+      try {
+        const savedCloset = localStorage.getItem(STORAGE_KEYS.CLOSET);
+        state.closet = savedCloset ? JSON.parse(savedCloset) : [...DEFAULT_CLOSET_ITEMS];
+        if (!savedCloset) saveCloset();
+
+        const savedFavs = localStorage.getItem(STORAGE_KEYS.FAVORITES);
+        state.favorites = savedFavs ? JSON.parse(savedFavs) : [];
+
+        const savedLookbook = localStorage.getItem(STORAGE_KEYS.LOOKBOOK);
+        state.lookbook = savedLookbook ? JSON.parse(savedLookbook) : [...DEFAULT_LOOKBOOK_POSTS];
+        if (!savedLookbook) saveLookbook();
+
+        const savedWishlist = localStorage.getItem(STORAGE_KEYS.WISHLIST);
+        state.wishlist = savedWishlist ? JSON.parse(savedWishlist) : [...DEFAULT_WISHLIST_ITEMS];
+        if (!savedWishlist) saveWishlist();
+
+        state.isAdmin = sessionStorage.getItem(STORAGE_KEYS.ADMIN) === 'true';
+      } catch (e) {
+        console.error('Erro ao carregar dados:', e);
+        state.closet = [...DEFAULT_CLOSET_ITEMS];
+        state.lookbook = [...DEFAULT_LOOKBOOK_POSTS];
+        state.wishlist = [...DEFAULT_WISHLIST_ITEMS];
+      }
+    }
+
+    function saveCloset() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CLOSET, JSON.stringify(state.closet));
+      } catch (e) {
+        showToast('Armazenamento cheio! Tente remover peças antigas ou usar fotos menores.', 'error');
+      }
+      updateClosetBadges();
+    }
+
+    function saveFavorites() {
+      localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(state.favorites));
+    }
+
+    function saveLookbook() {
+      localStorage.setItem(STORAGE_KEYS.LOOKBOOK, JSON.stringify(state.lookbook));
+    }
+
+    function saveWishlist() {
+      localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(state.wishlist));
+    }
+
+    // ---------------------------------------------------------
+    // 3. NAVIGATION & UI HELPERS
+    // ---------------------------------------------------------
+    function navigateTo(viewId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Update active nav links
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === viewId) {
+          btn.classList.add('bg-wardrobe-lightPink', 'text-wardrobe-darkGreen', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-wardrobe-lightPink', 'text-wardrobe-darkGreen', 'font-semibold');
+        }
+      });
+
+      if (viewId === 'armario') renderClosetGrid();
+      if (viewId === 'create') renderSavedOutfits();
+      if (viewId === 'lookbook') renderLookbook();
+      if (viewId === 'wishlist') renderWishlist();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-red-900 text-white border-red-400' : 'bg-wardrobe-darkGreen text-wardrobe-cream border-wardrobe-pink';
+      toast.className = `${bgClass} pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm flex items-center justify-between gap-3 animate-fade-in`;
+      toast.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span>${type === 'error' ? '⚠️' : '🎀'}</span>
+          <span>${message}</span>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      const okBtn = document.getElementById('confirm-ok-btn');
+      okBtn.onclick = () => {
+        onConfirm();
+        closeConfirmModal();
+      };
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('modal-confirm').classList.add('hidden');
+    }
+
+    function updateClosetBadges() {
+      const count = state.closet.length;
+      document.getElementById('nav-closet-count').textContent = count;
+      document.getElementById('mobile-closet-count').textContent = count;
+      const badge = document.getElementById('closet-total-badge');
+      if (badge) badge.textContent = `${count} ${count === 1 ? 'peça' : 'peças'}`;
+    }
+
+    // ---------------------------------------------------------
+    // 4. IMAGE COMPRESSION (CAMERA & GALLERY SUPPORT)
+    // ---------------------------------------------------------
+    function handleImageUpload(event, targetContext) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          // Compress via Canvas so localStorage holds dozens of photos smoothly
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 650;
+          const scale = Math.min(1, MAX_WIDTH / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+
+          if (targetContext === 'closet') {
+            document.getElementById('closet-photo-data').value = compressedDataUrl;
+            const preview = document.getElementById('closet-photo-preview');
+            preview.src = compressedDataUrl;
+            preview.classList.remove('hidden');
+            document.getElementById('closet-photo-placeholder').classList.add('hidden');
+          } else if (targetContext === 'lookbook') {
+            document.getElementById('lookbook-photo-url').value = compressedDataUrl;
+            document.getElementById('lookbook-photo-preview').src = compressedDataUrl;
+          } else if (targetContext === 'wishlist') {
+            document.getElementById('wish-photo').value = compressedDataUrl;
+          }
+          showToast('Fotografia carregada com sucesso!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ---------------------------------------------------------
+    // 5. RENDER AESTHETICS & HOME PREVIEW
+    // ---------------------------------------------------------
+    function renderAesthetics() {
+      const grid = document.getElementById('aesthetics-grid');
+      const homePreview = document.getElementById('home-aesthetics-preview');
+      const genSelect = document.getElementById('gen-aesthetic');
+      const lbSelect = document.getElementById('lookbook-aesthetic');
+      const wishSelect = document.getElementById('wish-aesthetic');
+      const closetCheckboxes = document.getElementById('closet-aesthetics-checkboxes');
+
+      // Populate Selects & Checkboxes
+      genSelect.innerHTML = AESTHETICS_DATA.map(a => `<option value="${a.id}">${a.name} — ${a.tagline}</option>`).join('');
+      lbSelect.innerHTML = AESTHETICS_DATA.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+      wishSelect.innerHTML = AESTHETICS_DATA.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+      
+      closetCheckboxes.innerHTML = AESTHETICS_DATA.map(a => `
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-wardrobe-cream border border-wardrobe-pink/60 text-xs cursor-pointer hover:bg-wardrobe-lightPink">
+          <input type="checkbox" name="closet-aesthetic-tag" value="${a.id}" class="accent-[#214D3B]" />
+          <span>${a.name}</span>
+        </label>
+      `).join('');
+
+      const buildCardHTML = (item) => `
+        <article class="bg-wardrobe-white rounded-3xl overflow-hidden border border-wardrobe-pink/70 shadow-sm hover:shadow-card transition-all flex flex-col justify-between group">
+          <div>
+            <div class="relative h-64 overflow-hidden bg-wardrobe-lightPink">
+              <img 
+                src="${item.image}" 
+                alt="${item.name}" 
+                onerror="this.src='https://placehold.co/600x500/F8E8E9/214D3B?text=${encodeURIComponent(item.name)}'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute top-3 right-3 flex gap-1.5 bg-wardrobe-white/90 backdrop-blur-xs px-2.5 py-1.5 rounded-full border border-wardrobe-pink/60">
+                ${item.colors.map(c => `<span class="w-3 h-3 rounded-full border border-black/15" style="background-color:${c}"></span>`).join('')}
+              </div>
+            </div>
+
+            <div class="p-6">
+              <span class="text-[11px] uppercase tracking-widest text-wardrobe-darkGreen font-semibold">${item.tagline}</span>
+              <h3 class="font-serif text-2xl text-wardrobe-darkGreen mt-1 mb-2">${item.name}</h3>
+              <p class="text-sm text-wardrobe-muted leading-relaxed">${item.description}</p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2">
+            <button onclick="startLookWithAesthetic('${item.id}')" class="w-full py-3 px-4 rounded-full bg-wardrobe-lightPink hover:bg-wardrobe-darkGreen text-wardrobe-darkGreen hover:text-wardrobe-white border border-wardrobe-pink hover:border-wardrobe-darkGreen text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Criar Look nesta Estética</span>
+            </button>
+          </div>
+        </article>
+      `;
+
+      grid.innerHTML = AESTHETICS_DATA.map(buildCardHTML).join('');
+      homePreview.innerHTML = AESTHETICS_DATA.slice(0, 3).map(buildCardHTML).join('');
+      lucide.createIcons();
+    }
+
+    function startLookWithAesthetic(aestheticId) {
+      navigateTo('create');
+      const select = document.getElementById('gen-aesthetic');
+      select.value = aestheticId;
+      generateOutfit();
+    }
+
+    // ---------------------------------------------------------
+    // 6. MY CLOSET — CRUD, FILTERS & RENDERING
+    // ---------------------------------------------------------
+    function renderClosetGrid() {
+      const grid = document.getElementById('closet-grid');
+      const emptyState = document.getElementById('closet-empty-state');
+      const searchVal = (document.getElementById('closet-search')?.value || '').toLowerCase().trim();
+      const catFilter = document.getElementById('closet-filter-category')?.value || 'all';
+      const colorFilter = document.getElementById('closet-filter-color')?.value || 'all';
+
+      const filtered = state.closet.filter(item => {
+        const matchName = item.name.toLowerCase().includes(searchVal);
+        const matchCat = catFilter === 'all' || item.category === catFilter;
+        const matchColor = colorFilter === 'all' || item.color === colorFilter;
+        return matchName && matchCat && matchColor;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map(item => `
+          <div class="bg-wardrobe-white rounded-3xl overflow-hidden border border-wardrobe-pink/70 shadow-sm hover:shadow-card transition-all flex flex-col justify-between group">
+            <div>
+              <div class="relative aspect-[4/5] bg-wardrobe-lightPink/50 overflow-hidden">
+                <img 
+                  src="${item.photo}" 
+                  alt="${item.name}" 
+                  onerror="this.src='https://placehold.co/500x600/F8E8E9/214D3B?text=${encodeURIComponent(item.name)}'"
+                  class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-wardrobe-cream/95 text-wardrobe-darkGreen text-[11px] font-semibold border border-wardrobe-pink/60 shadow-2xs">
+                  ${item.category}
+                </span>
+              </div>
+
+              <div class="p-4">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-xs text-wardrobe-muted font-medium flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-wardrobe-pink inline-block"></span>
+                    ${item.color}
+                  </span>
+                </div>
+                <h3 class="font-serif text-lg text-wardrobe-darkGreen leading-snug line-clamp-2">${item.name}</h3>
+                
+                ${item.aesthetics && item.aesthetics.length > 0 ? `
+                  <div class="flex flex-wrap gap-1 mt-2.5">
+                    ${item.aesthetics.slice(0, 3).map(tag => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-wardrobe-lightPink/70 text-wardrobe-darkGreen">${tag}</span>`).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-2 border-t border-wardrobe-pink/30 flex items-center justify-between gap-2">
+              <button onclick="openClosetModal('${item.id}')" class="flex-1 py-2 px-3 rounded-xl bg-wardrobe-cream hover:bg-wardrobe-lightPink text-wardrobe-darkGreen text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                <span>Editar</span>
+              </button>
+              <button onclick="confirmDeleteClosetItem('${item.id}')" class="py-2 px-3 rounded-xl bg-wardrobe-cream hover:bg-red-50 text-red-700 text-xs font-semibold flex items-center justify-center transition-colors" title="Excluir peça">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function resetClosetFilters() {
+      document.getElementById('closet-search').value = '';
+      document.getElementById('closet-filter-category').value = 'all';
+      document.getElementById('closet-filter-color').value = 'all';
+      renderClosetGrid();
+    }
+
+    function openClosetModal(itemId = null) {
+      const modal = document.getElementById('modal-closet');
+      const form = document.getElementById('closet-form');
+      form.reset();
+
+      const preview = document.getElementById('closet-photo-preview');
+      const placeholder = document.getElementById('closet-photo-placeholder');
+
+      if (itemId) {
+        const item = state.closet.find(i => i.id === itemId);
+        if (!item) return;
+        document.getElementById('closet-modal-title').textContent = 'Editar Peça do Armário';
+        document.getElementById('closet-item-id').value = item.id;
+        document.getElementById('closet-name').value = item.name;
+        document.getElementById('closet-category').value = item.category;
+        document.getElementById('closet-color').value = item.color;
+        document.getElementById('closet-photo-data').value = item.photo;
+
+        preview.src = item.photo;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+
+        document.querySelectorAll('input[name="closet-aesthetic-tag"]').forEach(cb => {
+          cb.checked = (item.aesthetics || []).includes(cb.value);
+        });
+      } else {
+        document.getElementById('closet-modal-title').textContent = 'Adicionar Peça ao Armário';
+        document.getElementById('closet-item-id').value = '';
+        document.getElementById('closet-photo-data').value = '';
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        document.querySelectorAll('input[name="closet-aesthetic-tag"]').forEach(cb => cb.checked = false);
+      }
+
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeClosetModal() {
+      document.getElementById('modal-closet').classList.add('hidden');
+    }
+
+    function handleClosetFormSubmit(event) {
+      event.preventDefault();
+      const id = document.getElementById('closet-item-id').value;
+      const name = document.getElementById('closet-name').value.trim();
+      const category = document.getElementById('closet-category').value;
+      const color = document.getElementById('closet-color').value;
+      let photo = document.getElementById('closet-photo-data').value;
+
+      if (!photo) {
+        showToast('Por favor, tire uma foto ou selecione uma imagem da galeria.', 'error');
+        return;
+      }
+
+      const aesthetics = Array.from(document.querySelectorAll('input[name="closet-aesthetic-tag"]:checked')).map(cb => cb.value);
+
+      if (id) {
+        const idx = state.closet.findIndex(i => i.id === id);
+        if (idx > -1) {
+          state.closet[idx] = { ...state.closet[idx], name, category, color, photo, aesthetics };
+          showToast('Peça atualizada com sucesso!');
+        }
+      } else {
+        state.closet.unshift({
+          id: 'item-' + Date.now(),
+          name,
+          category,
+          color,
+          photo,
+          aesthetics
+        });
+        showToast('Nova peça adicionada ao seu armário!');
+      }
+
+      saveCloset();
+      renderClosetGrid();
+      closeClosetModal();
+    }
+
+    function confirmDeleteClosetItem(itemId) {
+      openConfirmModal(
+        'Excluir peça do armário?',
+        'Esta peça será removida permanentemente do seu closet digital.',
+        () => {
+          state.closet = state.closet.filter(i => i.id !== itemId);
+          saveCloset();
+          renderClosetGrid();
+          showToast('Peça removida do armário.');
+        }
+      );
+    }
+
+    // ---------------------------------------------------------
+    // 7. CREATE AN OUTFIT — SMART REAL-CLOSET GENERATOR
+    // ---------------------------------------------------------
+    function pickWeightedItem(items, aestheticId, preferNeutrals) {
+      if (!items || items.length === 0) return null;
+      const aestheticObj = AESTHETICS_DATA.find(a => a.id === aestheticId);
+      const prefColors = aestheticObj ? aestheticObj.preferredColors : [];
+      const neutralColors = ['Branco', 'Preto', 'Bege/Creme', 'Marrom'];
+
+      // Score each real item from the user's closet
+      const scored = items.map(item => {
+        let score = Math.random() * 4; // randomness so "Gerar Outra" cycles fresh looks
+        if (item.aesthetics && item.aesthetics.includes(aestheticId)) score += 6;
+        if (prefColors.includes(item.color)) score += 3;
+        if (preferNeutrals && neutralColors.includes(item.color)) score += 4;
+        return { item, score };
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      return scored[0].item;
+    }
+
+    function generateOutfit() {
+      const aestheticId = document.getElementById('gen-aesthetic').value;
+      const occasion = document.getElementById('gen-occasion').value;
+      const prefDress = document.getElementById('pref-dress').checked;
+      const prefOuterwear = document.getElementById('pref-outerwear').checked;
+      const prefAccessories = document.getElementById('pref-accessories').checked;
+      const prefNeutrals = document.getElementById('pref-neutrals').checked;
+
+      // Filter ONLY real items registered in user's closet
+      const tops = state.closet.filter(i => i.category === 'Blusas e camisas');
+      const bottoms = state.closet.filter(i => i.category === 'Calças e saias');
+      const dresses = state.closet.filter(i => i.category === 'Vestidos');
+      const outerwear = state.closet.filter(i => i.category === 'Casacos e terceiras peças');
+      const shoes = state.closet.filter(i => i.category === 'Sapatos');
+      const bags = state.closet.filter(i => i.category === 'Bolsas');
+      const accessories = state.closet.filter(i => i.category === 'Acessórios');
+
+      const board = document.getElementById('outfit-pieces-board');
+      const actions = document.getElementById('outfit-actions');
+      const noteBox = document.getElementById('outfit-styling-note');
+      const titleEl = document.getElementById('outfit-title');
+      const badgeEl = document.getElementById('outfit-badge');
+
+      const canMakeTopBottom = tops.length > 0 && bottoms.length > 0;
+      const canMakeDress = dresses.length > 0;
+
+      // Strictly never invent clothes if closet doesn't have a valid base!
+      if (!canMakeTopBottom && !canMakeDress) {
+        actions.classList.add('hidden');
+        noteBox.classList.add('hidden');
+        badgeEl.textContent = 'Armário Incompleto';
+        titleEl.textContent = 'Adicione peças base ao seu armário';
+        board.innerHTML = `
+          <div class="bg-wardrobe-cream rounded-2xl p-6 text-center max-w-lg mx-auto border border-wardrobe-pink space-y-4">
+            <p class="text-sm text-wardrobe-text leading-relaxed">
+              Para montar uma combinação real, precisamos de pelo menos <strong>1 Blusa/Camisa + 1 Calça/Saia</strong> OU <strong>1 Vestido</strong> cadastrados no seu <em>Meu Armário</em>.
+            </p>
+            <button onclick="navigateTo('armario'); openClosetModal();" class="px-6 py-3 rounded-full bg-wardrobe-darkGreen text-wardrobe-white text-xs font-semibold inline-flex items-center gap-2">
+              <i data-lucide="plus" class="w-4 h-4 text-wardrobe-pink"></i>
+              <span>Cadastrar Peças Agora</span>
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      const selectedPieces = [];
+
+      // Decide between Dress or Top + Bottom
+      const useDress = (prefDress && canMakeDress) || (!canMakeTopBottom && canMakeDress);
+
+      if (useDress) {
+        const chosenDress = pickWeightedItem(dresses, aestheticId, prefNeutrals);
+        selectedPieces.push(chosenDress);
+      } else {
+        const chosenTop = pickWeightedItem(tops, aestheticId, prefNeutrals);
+        const chosenBottom = pickWeightedItem(bottoms, aestheticId, prefNeutrals);
+        selectedPieces.push(chosenTop, chosenBottom);
+      }
+
+      // Optional Outerwear
+      if (prefOuterwear && outerwear.length > 0) {
+        const chosenOuter = pickWeightedItem(outerwear, aestheticId, prefNeutrals);
+        if (chosenOuter) selectedPieces.push(chosenOuter);
+      }
+
+      // Shoes (if registered in closet)
+      if (shoes.length > 0) {
+        const chosenShoe = pickWeightedItem(shoes, aestheticId, prefNeutrals);
+        if (chosenShoe) selectedPieces.push(chosenShoe);
+      }
+
+      // Optional Bag & Accessories (if registered in closet)
+      if (prefAccessories) {
+        if (bags.length > 0) {
+          const chosenBag = pickWeightedItem(bags, aestheticId, prefNeutrals);
+          if (chosenBag) selectedPieces.push(chosenBag);
+        }
+        if (accessories.length > 0) {
+          const chosenAcc = pickWeightedItem(accessories, aestheticId, prefNeutrals);
+          if (chosenAcc) selectedPieces.push(chosenAcc);
+        }
+      }
+
+      state.currentGeneratedOutfit = {
+        id: 'outfit-' + Date.now(),
+        aesthetic: aestheticId,
+        occasion,
+        pieces: selectedPieces,
+        createdAt: new Date().toLocaleDateString('pt-BR')
+      };
+
+      badgeEl.textContent = `${aestheticId} • ${occasion}`;
+      titleEl.textContent = `Look ${aestheticId}`;
+      actions.classList.remove('hidden');
+
+      board.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5">
+          ${selectedPieces.map(piece => `
+            <div class="bg-wardrobe-cream rounded-2xl p-3 border border-wardrobe-pink/70 flex flex-col justify-between shadow-2xs">
+              <div class="aspect-[4/5] rounded-xl overflow-hidden bg-wardrobe-white mb-2.5 border border-wardrobe-pink/40">
+                <img src="${piece.photo}" alt="${piece.name}" class="w-full h-full object-cover" />
+              </div>
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-wardrobe-darkGreen font-semibold block">${piece.category}</span>
+                <p class="font-serif text-sm text-wardrobe-text leading-snug mt-0.5 line-clamp-2">${piece.name}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Styling Note
+      const aestheticInfo = AESTHETICS_DATA.find(a => a.id === aestheticId);
+      noteBox.classList.remove('hidden');
+      document.getElementById('outfit-note-text').textContent =
+        `Combinação montada com ${selectedPieces.length} peças reais do seu armário para "${occasion}". Dica ${aestheticId}: ${aestheticInfo ? aestheticInfo.tagline.toLowerCase() : 'equilibre proporções e texturas'}.`;
+
+      lucide.createIcons();
+    }
+
+    function saveCurrentOutfit() {
+      if (!state.currentGeneratedOutfit) return;
+      state.favorites.unshift({ ...state.currentGeneratedOutfit, id: 'fav-' + Date.now() });
+      saveFavorites();
+      renderSavedOutfits();
+      showToast('Look salvo nos seus favoritos!');
+    }
+
+    function renderSavedOutfits() {
+      const grid = document.getElementById('saved-outfits-grid');
+      const badge = document.getElementById('favorites-count-badge');
+      badge.textContent = `${state.favorites.length} ${state.favorites.length === 1 ? 'salvo' : 'salvos'}`;
+
+      if (state.favorites.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-8 px-4 bg-wardrobe-cream rounded-2xl border border-dashed border-wardrobe-pink text-sm text-wardrobe-muted">
+            Você ainda não salvou nenhum look favorito. Gere uma combinação acima e clique em <strong>Salvar Favorito</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = state.favorites.map(fav => `
+        <div class="bg-wardrobe-cream rounded-2xl p-4 border border-wardrobe-pink/70 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-wardrobe-lightPink text-wardrobe-darkGreen">${fav.aesthetic}</span>
+              <span class="text-[11px] text-wardrobe-muted">${fav.occasion}</span>
+            </div>
+
+            <div class="flex gap-2 overflow-x-auto pb-1">
+              ${fav.pieces.map(p => `
+                <div class="w-16 shrink-0">
+                  <img src="${p.photo}" alt="${p.name}" class="w-16 h-20 object-cover rounded-lg border border-wardrobe-pink/60" />
+                  <span class="text-[10px] text-wardrobe-text block truncate mt-1">${p.name}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-wardrobe-pink/40 flex items-center justify-between text-xs">
+            <span class="text-wardrobe-muted">${fav.pieces.length} peças</span>
+            <button onclick="deleteFavoriteOutfit('${fav.id}')" class="text-red-700 hover:underline font-medium">Remover</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteFavoriteOutfit(favId) {
+      state.favorites = state.favorites.filter(f => f.id !== favId);
+      saveFavorites();
+      renderSavedOutfits();
+      showToast('Look removido dos favoritos.');
+    }
+
+    // ---------------------------------------------------------
+    // 8. THE BLOG — FOR THE GIRLS
+    // ---------------------------------------------------------
+    function renderBlog() {
+      const grid = document.getElementById('blog-grid');
+      grid.innerHTML = BLOG_ARTICLES.map(art => `
+        <article class="bg-wardrobe-white rounded-3xl overflow-hidden border border-wardrobe-pink/70 shadow-sm hover:shadow-card transition-all flex flex-col justify-between group">
+          <div>
+            <div class="relative h-56 overflow-hidden bg-wardrobe-lightPink">
+              <img 
+                src="${art.cover}" 
+                alt="${art.title}" 
+                onerror="this.src='https://placehold.co/700x450/F8E8E9/214D3B?text=My+Wardrobe+Blog'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-wardrobe-cream/95 text-wardrobe-darkGreen text-[11px] font-semibold border border-wardrobe-pink/60">
+                ${art.category}
+              </span>
+            </div>
+
+            <div class="p-6">
+              <span class="text-xs text-wardrobe-muted">${art.readTime}</span>
+              <h2 class="font-serif text-xl text-wardrobe-darkGreen mt-1 mb-2.5 leading-snug">${art.title}</h2>
+              <p class="text-sm text-wardrobe-muted leading-relaxed line-clamp-3">${art.intro}</p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2">
+            <button onclick="openArticleModal('${art.id}')" class="w-full py-3 px-4 rounded-full bg-wardrobe-cream hover:bg-wardrobe-darkGreen text-wardrobe-darkGreen hover:text-wardrobe-white border border-wardrobe-pink hover:border-wardrobe-darkGreen text-xs font-semibold transition-all flex items-center justify-center gap-2">
+              <span>Ler Artigo Completo</span>
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openArticleModal(articleId) {
+      const art = BLOG_ARTICLES.find(a => a.id === articleId);
+      if (!art) return;
+
+      document.getElementById('article-modal-img').src = art.cover;
+      document.getElementById('article-modal-cat').textContent = art.category;
+      document.getElementById('article-modal-title').textContent = art.title;
+      document.getElementById('article-modal-content').innerHTML = art.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+      document.getElementById('modal-article').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeArticleModal() {
+      document.getElementById('modal-article').classList.add('hidden');
+    }
+
+    // ---------------------------------------------------------
+    // 9. FOUNDER'S LOOKBOOK & ADMIN AUTHENTICATION
+    // ---------------------------------------------------------
+    function updateAdminUI() {
+      const loggedOutControls = document.getElementById('admin-controls-logged-out');
+      const loggedInControls = document.getElementById('admin-controls-logged-in');
+      const activeBanner = document.getElementById('admin-active-banner');
+
+      if (state.isAdmin) {
+        loggedOutControls.classList.add('hidden');
+        loggedInControls.classList.remove('hidden');
+        activeBanner.classList.remove('hidden');
+      } else {
+        loggedOutControls.classList.remove('hidden');
+        loggedInControls.classList.add('hidden');
+        activeBanner.classList.add('hidden');
+      }
+      renderLookbook();
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('modal-admin-login').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('modal-admin-login').classList.add('hidden');
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const pass = document.getElementById('admin-password').value.trim();
+      if (pass === 'wardrobe2026') {
+        state.isAdmin = true;
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN, 'true');
+        closeAdminLoginModal();
+        updateAdminUI();
+        showToast('Bem-vinda de volta, Fundadora! Acesso liberado.');
+      } else {
+        showToast('Senha incorreta. Use "wardrobe2026" para acessar.', 'error');
+      }
+    }
+
+    function logoutAdmin() {
+      state.isAdmin = false;
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN);
+      updateAdminUI();
+      showToast('Sessão de administradora encerrada.');
+    }
+
+    function renderLookbook() {
+      const grid = document.getElementById('lookbook-grid');
+      grid.innerHTML = state.lookbook.map(post => `
+        <article class="bg-wardrobe-white rounded-3xl overflow-hidden border border-wardrobe-pink/70 shadow-sm hover:shadow-card transition-all flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[4/5] bg-wardrobe-lightPink overflow-hidden">
+              <img 
+                src="${post.photo}" 
+                alt="${post.title}" 
+                onerror="this.src='https://placehold.co/600x750/F8E8E9/214D3B?text=Founder+Lookbook'"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-wardrobe-darkGreen text-wardrobe-cream text-[11px] font-semibold tracking-wider uppercase">
+                ${post.aesthetic}
+              </span>
+            </div>
+
+            <div class="p-6">
+              <span class="font-script text-xl text-wardrobe-pink block">${post.date || 'Assinado pela Fundadora'}</span>
+              <h2 class="font-serif text-2xl text-wardrobe-darkGreen mt-0.5 mb-2">${post.title}</h2>
+              <p class="text-sm text-wardrobe-muted leading-relaxed">${post.description}</p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-2">
+            <button onclick="startLookWithAesthetic('${post.aesthetic}')" class="flex-1 py-2.5 px-4 rounded-full bg-wardrobe-lightPink hover:bg-wardrobe-pink/40 text-wardrobe-darkGreen text-xs font-semibold transition-colors">
+              Recriar no Meu Armário
+            </button>
+
+            ${state.isAdmin ? `
+              <button onclick="openLookbookEditorModal('${post.id}')" class="p-2.5 rounded-full bg-wardrobe-cream border border-wardrobe-pink text-wardrobe-darkGreen hover:bg-wardrobe-lightPink" title="Editar">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="confirmDeleteLookbook('${post.id}')" class="p-2.5 rounded-full bg-wardrobe-cream border border-red-200 text-red-700 hover:bg-red-50" title="Excluir">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            ` : ''}
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openLookbookEditorModal(postId = null) {
+      if (!state.isAdmin) return;
+      const modal = document.getElementById('modal-lookbook-editor');
+      if (postId) {
+        const post = state.lookbook.find(p => p.id === postId);
+        if (!post) return;
+        document.getElementById('lookbook-modal-title').textContent = 'Editar Publicação do Lookbook';
+        document.getElementById('lookbook-post-id').value = post.id;
+        document.getElementById('lookbook-title').value = post.title;
+        document.getElementById('lookbook-aesthetic').value = post.aesthetic;
+        document.getElementById('lookbook-description').value = post.description;
+        document.getElementById('lookbook-photo-url').value = post.photo;
+        document.getElementById('lookbook-photo-preview').src = post.photo;
+      } else {
+        document.getElementById('lookbook-modal-title').textContent = 'Publicar Novo Look';
+        document.getElementById('lookbook-post-id').value = '';
+        document.getElementById('lookbook-title').value = '';
+        document.getElementById('lookbook-description').value = '';
+        const defaultPhoto = 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80';
+        document.getElementById('lookbook-photo-url').value = defaultPhoto;
+        document.getElementById('lookbook-photo-preview').src = defaultPhoto;
+      }
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeLookbookEditorModal() {
+      document.getElementById('modal-lookbook-editor').classList.add('hidden');
+    }
+
+    function syncLookbookPreviewUrl(url) {
+      if (url) document.getElementById('lookbook-photo-preview').src = url;
+    }
+
+    function handleLookbookFormSubmit(event) {
+      event.preventDefault();
+      if (!state.isAdmin) return;
+
+      const id = document.getElementById('lookbook-post-id').value;
+      const title = document.getElementById('lookbook-title').value.trim();
+      const aesthetic = document.getElementById('lookbook-aesthetic').value;
+      const description = document.getElementById('lookbook-description').value.trim();
+      const photo = document.getElementById('lookbook-photo-url').value.trim() || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80';
+
+      if (id) {
+        const idx = state.lookbook.findIndex(p => p.id === id);
+        if (idx > -1) {
+          state.lookbook[idx] = { ...state.lookbook[idx], title, aesthetic, description, photo };
+          showToast('Publicação atualizada com sucesso!');
+        }
+      } else {
+        state.lookbook.unshift({
+          id: 'lb-' + Date.now(),
+          title,
+          aesthetic,
+          description,
+          photo,
+          date: 'Publicado em ' + new Date().toLocaleDateString('pt-BR')
+        });
+        showToast('Novo look publicado no Founder’s Lookbook!');
+      }
+
+      saveLookbook();
+      renderLookbook();
+      closeLookbookEditorModal();
+    }
+
+    function confirmDeleteLookbook(postId) {
+      if (!state.isAdmin) return;
+      openConfirmModal(
+        'Excluir publicação do Lookbook?',
+        'Esta publicação oficial será removida permanentemente.',
+        () => {
+          state.lookbook = state.lookbook.filter(p => p.id !== postId);
+          saveLookbook();
+          renderLookbook();
+          showToast('Publicação excluída.');
+        }
+      );
+    }
+
+    // ---------------------------------------------------------
+    // 10. WISHLIST & SHOPPING INSPIRATION (SAFE SEARCH LINKS)
+    // ---------------------------------------------------------
+    function filterWishlist(cat) {
+      state.wishlistFilter = cat;
+      document.querySelectorAll('.wish-filter-btn').forEach(btn => {
+        if (btn.dataset.wishCat === cat) {
+          btn.className = 'wish-filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-wardrobe-darkGreen text-wardrobe-white border border-wardrobe-darkGreen transition-all';
+        } else {
+          btn.className = 'wish-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-wardrobe-white text-wardrobe-darkGreen border border-wardrobe-pink hover:bg-wardrobe-lightPink transition-all';
+        }
+      });
+      renderWishlist();
+    }
+
+    function renderWishlist() {
+      const grid = document.getElementById('wishlist-grid');
+      const filtered = state.wishlistFilter === 'all'
+        ? state.wishlist
+        : state.wishlist.filter(w => w.category === state.wishlistFilter);
+
+      grid.innerHTML = filtered.map(item => {
+        // Safe, dynamic search URLs without inventing fake store links
+        const googleSearchUrl = `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(item.name)}`;
+        const pinterestSearchUrl = `https://br.pinterest.com/search/pins/?q=${encodeURIComponent(item.name + ' ' + item.aesthetic)}`;
+
+        return `
+          <div class="bg-wardrobe-white rounded-3xl overflow-hidden border border-wardrobe-pink/70 shadow-sm hover:shadow-card transition-all flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-square bg-wardrobe-lightPink overflow-hidden">
+                <img 
+                  src="${item.photo}" 
+                  alt="${item.name}" 
+                  onerror="this.src='https://placehold.co/500x500/F8E8E9/214D3B?text=${encodeURIComponent(item.name)}'"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-wardrobe-cream/95 text-wardrobe-darkGreen text-[10px] font-semibold border border-wardrobe-pink/60">
+                  ${item.category} • ${item.aesthetic}
+                </span>
+              </div>
+
+              <div class="p-5">
+                <h3 class="font-serif text-lg text-wardrobe-darkGreen leading-snug">${item.name}</h3>
+                <p class="text-xs text-wardrobe-muted mt-1.5 leading-relaxed">${item.description}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-1 space-y-2">
+              <a href="${googleSearchUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-full bg-wardrobe-darkGreen hover:bg-[#193b2d] text-wardrobe-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-wardrobe-pink"></i>
+                <span>Pesquisar Peça Online</span>
+              </a>
+              <a href="${pinterestSearchUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-4 rounded-full bg-wardrobe-lightPink/70 hover:bg-wardrobe-pink/40 text-wardrobe-darkGreen text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                <span>Ver Referências no Pinterest ↗</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openWishlistModal() {
+      document.getElementById('modal-wishlist').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeWishlistModal() {
+      document.getElementById('modal-wishlist').classList.add('hidden');
+    }
+
+    function handleWishlistSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('wish-name').value.trim();
+      const category = document.getElementById('wish-category').value;
+      const aesthetic = document.getElementById('wish-aesthetic').value;
+      const description = document.getElementById('wish-desc').value.trim();
+      const photo = document.getElementById('wish-photo').value.trim() || 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80';
+
+      state.wishlist.unshift({
+        id: 'w-' + Date.now(),
+        name,
+        category,
+        aesthetic,
+        description,
+        photo
+      });
+
+      saveWishlist();
+      renderWishlist();
+      closeWishlistModal();
+      event.target.reset();
+      showToast('Item adicionado à sua Wishlist!');
+    }
+
+    // ---------------------------------------------------------
+    // 11. INITIALIZATION ON WINDOW LOAD
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateClosetBadges();
+      renderAesthetics();
+      renderClosetGrid();
+      renderSavedOutfits();
+      renderBlog();
+      updateAdminUI();
+      renderWishlist();
+      navigateTo('home');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
+```
